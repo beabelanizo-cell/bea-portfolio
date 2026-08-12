@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bea Belanizo — Information Systems Student Portfolio</title>
+<meta name="description" content="Bea Belanizo's responsive Information Systems student portfolio.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#f8f7f2;
+  --bg-soft:#eef3f6;
+  --surface:#ffffff;
+  --text:#1d2730;
+  --text-muted:#66717b;
+  --accent:#3d5a80;
+  --accent-soft:#98c1d9;
+  --line:rgba(29,39,48,.14);
+  --cream:#f8f7f2;
+  --font-display:"Bookman Old Style","Bookman",Georgia,serif;
+  --font-body:"Times New Roman",Times,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:17px;line-height:1.6;overflow-x:hidden
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{max-width:1140px}
+::selection{background:var(--accent);color:#fff}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+em{font-family:var(--font-display);font-style:italic;color:var(--accent)}
+
+.site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:20px 0;border-bottom:1px solid transparent;
+  transition:.35s ease
+}
+.site-nav.scrolled{background:rgba(248,247,242,.9);backdrop-filter:blur(14px);padding:13px 0;border-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--font-display);font-size:1.35rem;font-weight:700}
+.brand-dot{color:var(--accent)}
+.nav-links{gap:1.8rem;align-items:center}
+.nav-link-item{font-size:1rem;color:var(--text-muted);position:relative;padding-bottom:4px;transition:.25s}
+.nav-link-item:hover,.nav-link-item.active{color:var(--accent)}
+.nav-link-item:after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:.25s}
+.nav-link-item:hover:after,.nav-link-item.active:after{width:100%}
+.btn-pill,.resume-button{
+  display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--accent);
+  border-radius:999px;padding:.55rem 1.2rem;color:var(--accent);
+  transition:.25s
+}
+.btn-pill:hover,.resume-button:hover{background:var(--accent);color:#fff}
+.nav-toggle{width:36px;height:28px;border:0;background:none;position:relative}
+.nav-toggle span{position:absolute;left:0;right:0;height:2px;background:var(--text);transition:.3s}
+.nav-toggle span:first-child{top:7px}.nav-toggle span:last-child{top:18px}
+.nav-toggle[aria-expanded=true] span:first-child{transform:translateY(5px) rotate(45deg)}
+.nav-toggle[aria-expanded=true] span:last-child{transform:translateY(-5px) rotate(-45deg)}
+.mobile-menu{max-height:0;overflow:hidden;background:var(--bg);transition:max-height .35s}
+.mobile-menu.open{max-height:500px;border-top:1px solid var(--line)}
+.mobile-link{display:block;padding:12px 24px;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:1.2rem}
+
+section{scroll-margin-top:90px}
+.eyebrow{font-family:var(--font-body);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .8rem;font-weight:700}
+.section-heading-center{text-align:center;margin-bottom:3.2rem}
+.section-title{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;margin:0;font-weight:700}
+.section-note{max-width:650px;margin:1rem auto 0;color:var(--text-muted)}
+
+.hero{padding:135px 0 95px;min-height:100vh;display:flex;align-items:center}
+.hero-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);align-items:center;gap:clamp(3rem,8vw,8rem);width:100%}
+.hero-greeting{padding:1rem 0}
+.hero-name{font-family:var(--font-display);font-size:clamp(4.4rem,9vw,8rem);line-height:.88;letter-spacing:-.045em;margin:.3rem 0 1.7rem}
+.hero-name span{color:var(--accent);font-style:italic}
+.hero-lede{max-width:500px;color:var(--text-muted);font-size:1.15rem;margin:0 0 1.6rem}
+.hero-cta{font-family:var(--font-display);font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:.3rem;color:var(--accent);white-space:nowrap}
+.hero-cta span{display:inline-block;transition:.25s}.hero-cta:hover span{transform:translate(4px,-4px)}
+.hero-photo-wrap{position:relative;width:370px;height:400px;justify-self:end;max-width:100%}
+.hero-photo-wrap:before{content:"";position:absolute;inset:22px -22px -22px 22px;background:var(--accent-soft);z-index:0}
+.hero-photo-wrap img{position:relative;z-index:1;width:370px;height:400px;max-width:100%;object-fit:cover;box-shadow:0 25px 60px rgba(29,39,48,.14)}
+
+.about-section{padding:110px 0;background:var(--bg-soft)}
+.about-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,320px) minmax(0,1fr);gap:2rem;align-items:stretch}
+.about-box{background:var(--surface);border:1px solid var(--line);padding:2.4rem;min-height:460px;height:100%;position:relative;box-shadow:0 18px 45px rgba(29,39,48,.06)}
+.about-box-left{display:flex;flex-direction:column;justify-content:center}
+.box-number{font-family:var(--font-display);color:var(--accent-soft);font-size:1.1rem}
+.about-box h3{font-family:var(--font-display);font-size:2rem;margin:1.5rem 0 .8rem}.about-box p{color:var(--text-muted);margin:0}
+.word-cloud{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}.word-cloud span{border:1px solid var(--line);border-radius:999px;padding:.3rem .65rem;font-size:.75rem;color:var(--accent)}
+.about-photo-wrap{position:relative;align-self:center;width:320px;height:375px;max-width:100%}.about-photo-wrap img{width:320px;height:375px;max-width:100%;object-fit:cover;box-shadow:18px 18px 0 var(--accent-soft)}
+.photo-caption{position:absolute;bottom:10px;left:10px;background:rgba(248,247,242,.9);padding:.3rem .65rem;font-size:.7rem;letter-spacing:.1em;color:var(--accent)}
+.about-right-column{display:flex;flex-direction:column;align-items:stretch}.about-box-right{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr) auto;padding:0;min-height:520px;overflow:hidden}
+.about-quadrant{padding:1.35rem 1.55rem;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}.about-quadrant:last-of-type{border-bottom:1px solid var(--line)}
+.about-quadrant h4{font-family:var(--font-display);font-size:1.3rem;margin:.35rem 0 .2rem}.about-quadrant p{font-size:.9rem}.about-box-right .resume-button{margin:0;padding:1rem 1.55rem;width:100%;justify-content:space-between;border:0;border-radius:0;align-self:stretch}
+
+.work-section{padding:115px 0 110px}
+.work-list{border-top:1px solid var(--line)}
+.work-row{
+  width:100%;display:flex;align-items:center;gap:1.5rem;padding:1.5rem 0;
+  border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;
+  transition:.3s
+}
+.work-row:hover{background:linear-gradient(90deg,rgba(152,193,217,.22),transparent);padding-left:1rem;padding-right:1rem}
+.work-index{width:35px;flex-shrink:0;color:var(--accent);font-family:var(--font-display);font-weight:700}
+.work-thumb{width:145px;height:92px;flex-shrink:0;overflow:hidden;border-radius:8px;background:#e6edf2}
+.work-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.work-row:hover .work-thumb img{transform:scale(1.06)}
+.work-title-wrap{flex:1;min-width:0}.work-title{font-family:var(--font-display);font-size:1.7rem;margin:0 0 .2rem}
+.work-tags{margin:0;color:var(--text-muted);font-size:.95rem}
+.work-link{color:var(--accent);white-space:nowrap}
+
+.project-lightbox{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.project-lightbox.open{display:flex}
+.lightbox-backdrop{position:absolute;inset:0;background:rgba(20,29,36,.78);backdrop-filter:blur(8px)}
+.lightbox-card{position:relative;z-index:1;width:min(950px,94vw);max-height:92vh;overflow:auto;background:var(--surface);border:1px solid rgba(255,255,255,.5);border-radius:18px;box-shadow:0 35px 100px rgba(0,0,0,.35);animation:floatIn .35s ease}
+@keyframes floatIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+.lightbox-close{position:absolute;right:14px;top:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--text);font-size:1.7rem;line-height:1}
+.gallery-image-frame{position:relative;padding:18px 18px 0}
+.gallery-image-frame img{width:100%;border-radius:12px;max-height:55vh;object-fit:cover}
+.gallery-count{position:absolute;bottom:12px;left:30px;background:rgba(255,255,255,.9);color:var(--accent);padding:.3rem .7rem;border-radius:999px;font-size:.75rem}
+.gallery-info{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.5rem 1.8rem 1.8rem}
+.gallery-info h3{font-family:var(--font-display);font-size:2rem;margin:.2rem 0}
+.gallery-info p:not(.eyebrow){margin:0;color:var(--text-muted);max-width:600px}
+.gallery-controls{display:flex;gap:.6rem;flex-shrink:0}.gallery-controls button{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.55rem 1rem;cursor:pointer;transition:.25s}.gallery-controls button:hover{background:var(--accent);color:#fff}
+
+.skills-section{padding:115px 0;background:var(--bg-soft)}
+.skills-orbit{height:700px;max-width:900px;margin:auto;position:relative}
+.orbit-center{position:absolute;width:370px;height:400px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1}
+.orbit-center img{width:370px;height:400px;object-fit:cover;border-radius:0;border:10px solid var(--surface);box-shadow:0 0 0 1px var(--line),0 25px 60px rgba(29,39,48,.14)}
+.orbit-label{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(248,247,242,.92);color:var(--accent);border-radius:999px;padding:.5rem .9rem;text-align:center;font-size:.72rem;letter-spacing:.1em;line-height:1.1}
+.skill-circle{position:absolute;z-index:3;width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;background:var(--surface);border:1px solid var(--accent-soft);color:var(--accent);font-size:.82rem;font-weight:700;box-shadow:0 8px 22px rgba(29,39,48,.08);animation:orbitFloat 4s ease-in-out infinite}
+.skill-circle:nth-of-type(2n){animation-delay:.7s}.skill-circle:nth-of-type(3n){animation-delay:1.4s}
+@keyframes orbitFloat{50%{transform:translateY(-8px)}}
+.c1{left:5%;top:9%}.c2{left:18%;top:0}.c3{right:5%;top:9%}.c4{right:0;top:43%}.c5{right:5%;bottom:7%}.c6{right:18%;bottom:-1%}.c7{left:5%;bottom:7%}.c8{left:0;top:43%}.c9{left:9%;top:27%}.c10{right:9%;top:27%}
+
+.education-section{padding:115px 0}
+.education-timeline{position:relative;max-width:950px;margin:auto}
+.education-timeline:before{content:"";position:absolute;left:52px;top:45px;bottom:45px;width:1px;background:var(--line)}
+.timeline-item{position:relative;display:grid;grid-template-columns:105px 1fr;gap:2rem;align-items:center;padding:2rem 0;border-bottom:1px solid var(--line)}
+.school-logo{width:86px;height:86px;border-radius:50%;overflow:hidden;background:var(--surface);position:relative;z-index:2;border:5px solid var(--bg)}
+.school-logo img{width:100%;height:100%;object-fit:cover}
+.timeline-content{min-width:0}.timeline-title-row{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;column-gap:2rem}.timeline-date{text-align:right}
+.timeline-content h3{font-family:var(--font-display);font-size:1.55rem;margin:0 0 .3rem}.timeline-content p{color:var(--text-muted);margin:0}
+.timeline-date{font-family:var(--font-display);color:var(--accent);white-space:nowrap;font-weight:700}
+.timeline-dot{position:absolute;left:48px;width:9px;height:9px;border-radius:50%;background:var(--accent);z-index:3;display:none}
+.simple-item{grid-template-columns:105px 1fr}.timeline-year-left{font-family:var(--font-body);font-size:.8rem;letter-spacing:.12em;color:var(--accent);font-weight:700}.simple-item .timeline-dot{display:block}
+
+.contact-section{padding:115px 0;background:var(--bg-soft)}
+.contact-layout{display:grid;grid-template-columns:1fr 370px;gap:4rem;align-items:center}
+.contact-box{background:var(--surface);border:1px solid var(--line);padding:3rem;box-shadow:0 18px 45px rgba(29,39,48,.06)}
+.contact-box h3{font-family:var(--font-display);font-size:2.2rem;line-height:1.15;margin:.4rem 0 1rem}
+.contact-box p:not(.eyebrow){color:var(--text-muted)}
+.contact-email{display:inline-block;color:var(--accent);font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-top:1rem;border-bottom:1px solid var(--accent)}
+.contact-photo-wrap{overflow:hidden;position:relative;width:370px;height:400px;max-width:100%}
+.contact-photo-wrap img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform .15s linear;will-change:transform}
+
+.site-footer{padding:55px 0;background:var(--text);color:#fff}
+.footer-inner{display:grid;grid-template-columns:1.3fr auto 1fr;gap:3rem;align-items:center}
+.footer-kicker{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-soft);margin:0 0 .7rem}
+.footer-links{display:flex;flex-wrap:wrap;gap:1.2rem}.footer-links a{transition:.25s}.footer-links a:hover{color:var(--accent-soft)}
+.footer-qr{text-align:center}.footer-qr img{width:115px;height:115px;background:#fff;padding:6px;margin:auto}.footer-qr small{display:block;color:#c9d1d7;margin-top:.5rem}
+.footer-copy{text-align:right;color:#c9d1d7;font-size:.85rem}.footer-copy p{margin:.25rem 0}
+.scroll-top{position:fixed;right:20px;bottom:20px;width:45px;height:45px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:50%;opacity:0;visibility:hidden;transition:.25s;z-index:900}.scroll-top.visible{opacity:1;visibility:visible}.scroll-top:hover{background:var(--accent);color:#fff}
+
+@media(max-width:991.98px){
+  .hero{padding-top:130px}.hero-intro{grid-template-columns:1fr minmax(250px,370px);gap:2.5rem}.about-layout{grid-template-columns:1fr 1fr}.about-photo-wrap{grid-column:1 / -1;grid-row:2;max-width:320px;margin:auto}.about-box-left{grid-column:1;grid-row:1}.about-right-column{grid-column:2;grid-row:1}.about-box,.about-box-right{min-height:430px}.skills-orbit{height:700px}.contact-layout{gap:2rem}.footer-inner{grid-template-columns:1fr 1fr}.footer-copy{grid-column:1/-1;text-align:left}
+}
+@media(max-width:767.98px){
+  body{font-size:16px}.hero{min-height:auto;padding:125px 0 85px}.hero-intro{display:flex;flex-direction:column;gap:2.5rem;align-items:stretch}.hero-name{font-size:clamp(4rem,18vw,6.5rem)}.hero-photo-wrap{width:min(370px,82vw);height:auto;aspect-ratio:370/400;align-self:center}.hero-photo-wrap img{width:100%;height:100%}.hero-cta{display:inline-block;margin-top:.3rem}
+  .about-layout{display:flex;flex-direction:column}.about-box{width:100%;min-height:0}.about-photo-wrap{order:0;width:min(320px,75vw);height:auto;aspect-ratio:320/375}.about-photo-wrap img{width:100%;height:100%}.about-box-left{order:1}.about-right-column{order:2}.about-box-right{min-height:380px}
+  .work-row{display:grid;grid-template-columns:auto 1fr auto}.work-thumb{grid-column:1/-1;width:100%;height:180px}.work-index{grid-row:2}.work-title-wrap{grid-row:2}.work-link{grid-row:2}
+  .lightbox-card{max-height:94vh}.gallery-info{display:block}.gallery-controls{margin-top:1.2rem}.gallery-controls button{width:50%}
+  .skills-orbit{height:700px;transform:scale(.86);margin:-10px auto}.orbit-center{width:370px;height:400px}.orbit-center img{width:370px;height:400px}.skill-circle{width:75px;height:75px;font-size:.72rem}.c1{left:3%}.c3{right:3%}.c4{right:-2%}.c7{left:3%}
+  .timeline-item{grid-template-columns:75px 1fr;gap:1rem}.school-logo{width:68px;height:68px}.education-timeline:before{left:37px}.timeline-title-row{display:block}.timeline-date{display:block;margin-top:.5rem;text-align:left}.simple-item{grid-template-columns:75px 1fr}.timeline-year-left{font-size:.7rem}.timeline-dot{left:34px}
+  .contact-layout{grid-template-columns:1fr}.contact-photo-wrap{order:-1;width:min(370px,100%);height:auto;aspect-ratio:370/400;margin:auto}.contact-box{padding:2rem}
+  .footer-inner{grid-template-columns:1fr}.footer-copy{text-align:left}
+}
+@media(max-width:430px){
+  .site-nav{padding:15px 0}.section-heading-center{margin-bottom:2.3rem}.work-title{font-size:1.35rem}.work-tags{font-size:.82rem}.work-link{font-size:.85rem}
+  .skills-orbit{transform:scale(.66);margin:-105px auto;height:700px}
+}
+
+
+
+.project-card img,
+.project-image,
+.project-img,
+.project-photo {
+    width: 340px;
+    height: 235px;
+    object-fit: cover;
+}
+
+
+
+.project-gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.project-gallery-modal.show { display: flex; }
+.project-gallery-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(6px);
+}
+.project-gallery-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(94vw, 1000px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.project-gallery-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.project-gallery-content img {
+  width: min(78vw, 760px);
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+.project-gallery-counter {
+  margin-top: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.9);
+  font-weight: 600;
+}
+.project-gallery-nav,
+.project-gallery-close {
+  border: 0;
+  cursor: pointer;
+  background: rgba(255,255,255,.92);
+  color: #1d3557;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+.project-gallery-nav {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 38px;
+  line-height: 1;
+}
+.project-gallery-close {
+  position: absolute;
+  right: 0;
+  top: -58px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 28px;
+  z-index: 2;
+}
+.project-gallery-nav:hover,
+.project-gallery-close:hover { transform: scale(1.06); }
+body.gallery-open { overflow: hidden; }
+
+@media (max-width: 700px) {
+  .project-gallery-dialog { gap: 8px; }
+  .project-gallery-nav { width: 40px; height: 40px; font-size: 30px; }
+  .project-gallery-close { right: 4px; top: -48px; }
+  .project-gallery-content img { width: 72vw; max-height: 70vh; }
+}
+
+/* SCHOOL LOGO SIZE */
+.school-logo {
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+}
+.school-logo img {
+  width: 80px;
+  height: 80px;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+.site-nav .nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+}
+
+.hamburger-menu {
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1101;
+}
+
+.hamburger-menu span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .25s ease, opacity .2s ease;
+}
+
+.hamburger-menu.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-menu.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-menu.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.hamburger-panel {
+  position: fixed;
+  top: 78px;
+  right: 24px;
+  width: min(320px, calc(100vw - 32px));
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 18px 50px rgba(0,0,0,.14);
+  border: 1px solid rgba(61,90,128,.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px) scale(.98);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+  z-index: 1100;
+}
+
+.hamburger-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.hamburger-panel nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hamburger-panel .mobile-link {
+  display: block;
+  padding: 13px 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: background .2s ease, padding-left .2s ease;
+}
+
+.hamburger-panel .mobile-link:hover {
+  background: rgba(152,193,217,.18);
+  padding-left: 20px;
+}
+
+@media (max-width: 576px) {
+  .hamburger-panel {
+    right: 16px;
+    width: calc(100vw - 32px);
+  }
+}
+
+
+.site-nav .nav-inner {
+  display: flex;
+  align-items: center;
+  min-height: 78px;
+  gap: 24px;
+}
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 28px);
+  margin-left: auto;
+}
+
+.desktop-navigation .nav-link-item {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.hamburger-menu {
+  width: 46px;
+  height: 46px;
+  padding: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1101;
+}
+
+.hamburger-menu span {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .25s ease, opacity .2s ease;
+}
+
+.hamburger-menu.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger-menu.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-menu.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.hamburger-panel {
+  position: fixed;
+  top: 78px;
+  right: 24px;
+  width: min(320px, calc(100vw - 32px));
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 18px 50px rgba(0,0,0,.14);
+  border: 1px solid rgba(61,90,128,.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px) scale(.98);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+  z-index: 1100;
+}
+
+.hamburger-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.hamburger-panel nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hamburger-panel .mobile-link {
+  display: block;
+  padding: 13px 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: background .2s ease, padding-left .2s ease;
+}
+
+.hamburger-panel .mobile-link:hover {
+  background: rgba(152,193,217,.18);
+  padding-left: 20px;
+}
+
+@media (max-width: 900px) {
+  .desktop-navigation {
+    gap: 10px;
+  }
+  .desktop-navigation .nav-link-item {
+    font-size: .9rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .desktop-navigation {
+    display: none;
+  }
+  .hamburger-panel {
+    right: 16px;
+    width: calc(100vw - 32px);
+  }
+}
+
+
+
+.contact-photo-wrap:hover img{
+  transform:scale(1.2) !important;
+}
+
+.about-box,
+.about-box-right{
+  transition:transform .35s ease, box-shadow .35s ease;
+}
+.about-box:hover,
+.about-box-right:hover{
+  transform:scale(1.05);
+  box-shadow:0 24px 55px rgba(29,39,48,.12);
+}
+
+.education-timeline:before{
+  display:none;
+}
+
+
+</style>
+</head>
+<body>
+
+<header class="site-nav" id="siteNav">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">ᨳଓea<span class="brand-dot">.</span></a>
+
+    <nav class="desktop-navigation" aria-label="Main navigation">
+      <a href="#home" class="nav-link-item active">Home</a>
+      <a href="#about" class="nav-link-item">About Me</a>
+      <a href="#projects" class="nav-link-item">Projects</a>
+      <a href="#skills" class="nav-link-item">Skills</a>
+      <a href="#education" class="nav-link-item">Education</a>
+      <a href="#contact" class="nav-link-item">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="hamburger-menu" id="navToggle"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu hamburger-panel" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Additional navigation menu">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About Me</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#education" class="mobile-link">Education</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-intro reveal">
+      <div class="hero-greeting">
+        <p class="eyebrow">Hello there, I'm</p>
+        <h1 class="hero-name">Bea<br><span>Belanizo</span></h1>
+        <p class="hero-lede">Turning “What If?” into “Here It Is.”<br>A student exploring code, design, and the art of building things.</p>
+        <a href="#projects" class="hero-cta">See my work <span>↗</span></a>
+      </div>
+      <div class="hero-photo-wrap" aria-label="Profile photo">
+        <img src="assets/home-image.png" alt="Bea Belanizo profile photo placeholder">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="section-heading-center reveal">
+      <p class="eyebrow">About Me</p>
+      <h2 class="section-title">The mind behind the <em>screen</em>.</h2>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-box about-box-left reveal">
+        <span class="box-number">ᨳଓea</span>
+        <h3>Curious mind.</h3>
+        <p>I’m someone who enjoys discovering how things work and turning ideas into something people can actually see and use. <br> Every project I create is an opportunity to learn something new, solve a problem, and improve along the way.</p>
+        <div class="word-cloud" aria-hidden="true">
+          <span>CURIOUS</span><span>CREATIVE</span><span>DESIGNER</span><span>BUILDER</span>
+        </div>
+      </div>
+
+      <div class="about-photo-wrap reveal">
+        <img src="assets/about-me-image.png" alt="Portfolio profile photo placeholder">
+        <span class="photo-caption">A little piece of my journey, captured on a screen.</span>
+      </div>
+
+      <div class="about-right-column reveal">
+        <div class="about-box about-box-right">
+          <div class="about-quadrant"><span class="box-number">1</span><h4>Ask</h4><p>Why does it work this way?.</p></div>
+          <div class="about-quadrant"><span class="box-number">2</span><h4>Explore</h4><p>What happens if I change this?.</p></div>
+          <div class="about-quadrant"><span class="box-number">3</span><h4>Create</h4><p>Let's find out.</p></div>
+          <div class="about-quadrant"><span class="box-number">4</span><h4>Learn</h4><p>Keep the answer.</p></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="projects">
+  <div class="container">
+    <div class="section-heading-center reveal">
+      <p class="eyebrow">Things I’ve built instead of just saying “I know how to code.”</p>
+      <h2 class="section-title">Recent Projects</h2>
+      <p class="section-note">Built with various programming languages</p>
+    </div>
+
+    <div class="work-list" id="workList">
+      <button class="work-row reveal" type="button" data-index="0">
+        <span class="work-index">01</span>
+        <div class="work-thumb"><img src="assets/gym-login.png" alt="Mandaluyong College of Science and Technology Gym Reservation project preview"></div>
+        <div class="work-title-wrap">
+          <h3 class="work-title">Mandaluyong College of Science and Technology Gym Reservation</h3>
+          <p class="work-tags">HTML · CSS · JavaScript</p>
+        </div>
+        <span class="work-link">View ↗</span>
+      </button>
+
+      <button class="work-row reveal" type="button" data-index="1">
+        <span class="work-index">02</span>
+        <div class="work-thumb"><img src="assets/mcst-homepage.png" alt="Mandaluyong College of Science and Technology Website project preview"></div>
+        <div class="work-title-wrap">
+          <h3 class="work-title">Mandaluyong College of Science and Technology Website</h3>
+          <p class="work-tags">HTML · CSS · JavaScript</p>
+        </div>
+        <span class="work-link">View ↗</span>
+      </button>
+
+      <button class="work-row reveal" type="button" data-index="2">
+        <span class="work-index">03</span>
+        <div class="work-thumb"><img src="assets/admin-register-user.png" alt="Philippine Election System project preview"></div>
+        <div class="work-title-wrap">
+          <h3 class="work-title">Philippine Election System</h3>
+          <p class="work-tags">Java</p>
+        </div>
+        <span class="work-link">View ↗</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="project-lightbox" id="projectLightbox" aria-hidden="true">
+  <div class="lightbox-backdrop" data-close-gallery></div>
+  <div class="lightbox-card" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <button class="lightbox-close" id="galleryClose" aria-label="Close project gallery">×</button>
+    <div class="gallery-image-frame">
+      <img id="galleryImage" src="assets/gym-login.png" alt="">
+      <span class="gallery-count" id="galleryCount">1/5</span>
+    </div>
+    <div class="gallery-info">
+      <div>
+        <p class="eyebrow" id="galleryTag">Web App</p>
+        <h3 id="galleryTitle">Mandaluyong College of Science and Technology Gym Reservation</h3>
+        <p id="galleryDescription">A web-based platform that allows students and faculty to reserve gym facilities while improving scheduling, organization, and record management.</p>
+      </div>
+      <div class="gallery-controls">
+        <button id="galleryPrev" type="button">← Back</button>
+        <button id="galleryNext" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="skills-section" id="skills">
+  <div class="container">
+    <div class="section-heading-center reveal">
+      <p class="eyebrow">A collection of skills I’ve picked up through classes, projects, experiments, <br> and a healthy amount of troubleshooting.</p>
+      <h2 class="section-title">Skills</h2>
+    </div>
+
+    <div class="skills-orbit reveal">
+      <div class="orbit-center" id="skillPhotoTarget">
+        <img src="assets/skills-image.png" alt="Laptop" id="skillPhoto">
+        <div class="orbit-label">What I bring <br> to the table</div>
+      </div>
+      <div class="skill-circle c1">HTML</div>
+      <div class="skill-circle c2">CSS</div>
+      <div class="skill-circle c3">JavaScript</div>
+      <div class="skill-circle c4">Bootstrap</div>
+      <div class="skill-circle c5">Node.js</div>
+      <div class="skill-circle c6">Java</div>
+      <div class="skill-circle c7">MySQL</div>
+      <div class="skill-circle c8">UI/UX</div>
+      <div class="skill-circle c9">Responsive</div>
+      <div class="skill-circle c10">Prototyping</div>
+    </div>
+  </div>
+</section>
+
+<section class="education-section" id="education">
+  <div class="container">
+    <div class="section-heading-center reveal">
+      <p class="eyebrow">My continuous journey of expanding my knowledge</p>
+      <h2 class="section-title">Education</h2>
+    </div>
+
+    <div class="education-timeline reveal">
+      <div class="timeline-item">
+        <div class="school-logo"><img src="assets/mcst-logo.png" alt="MCST school logo"></div>
+        <div class="timeline-content">
+          <div class="timeline-title-row">
+            <div>
+              <h3>Bachelor of Science in Information Systems</h3>
+              <p>Mandaluyong College of Science and Technology</p>
+            </div>
+            <span class="timeline-date">2024 — Present</span>
+          </div>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="school-logo"><img src="assets/abis-logo-senior.png" alt="Senior High School logo placeholder"></div>
+        <div class="timeline-content">
+          <div class="timeline-title-row">
+            <div>
+              <h3>Information and Communication Technology</h3>
+              <p>Andres Bonifacio Integrated School</p>
+            </div>
+            <span class="timeline-date">2022 — 2024</span>
+          </div>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="school-logo"><img src="assets/abis-logo-junior.png" alt="Junior High School logo"></div>
+        <div class="timeline-content">
+          <div class="timeline-title-row">
+            <div>
+              <h3>Junior High School</h3>
+              <p>Andres Bonifacio Integrated School</p>
+            </div>
+            <span class="timeline-date">2018 — 2022</span>
+          </div>
+        </div>
+        <div class="timeline-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-heading-center reveal">
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="section-title">Contact</h2>
+    </div>
+
+    <div class="contact-layout">
+      <div class="contact-box reveal">
+        <p class="eyebrow">Your Next Idea Starts Here</p>
+        <h3>The screen is always open for a good idea.</h3>
+        <p>I'm always interested in learning, collaborating, and building useful digital experiences. Whether it’s a project, an opportunity, or just a hello — my inbox is open.</p>
+        <a class="contact-email" href="mailto:bea.belanizo@mcst.edu.ph">bea.belanizo@mcst.edu.ph</a>
+      </div>
+      <div class="contact-photo-wrap reveal" id="contactPhotoWrap">
+        <img src="assets/contact-image.png" alt="Contact photo placeholder">
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-kicker">Find me online</p>
+      <div class="footer-links">
+        <a href="https://github.com/beabelanizo-cell" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.facebook.com/bea.belanizo.2024" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+        <a href="mailto:bea.belanizo@mcst.edu.ph">Gmail ↗</a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <p>Designed by curiosity, built by ᨳଓea</p>
+      <p>© 2026 All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="project-gallery-modal" id="projectGalleryModal" aria-hidden="true">
+  <div class="project-gallery-backdrop" onclick="closeProjectGallery()"></div>
+  <div class="project-gallery-dialog" role="dialog" aria-modal="true" aria-label="Project photo gallery">
+    <button class="project-gallery-close" type="button" onclick="closeProjectGallery()" aria-label="Close">×</button>
+    <button class="project-gallery-nav project-gallery-prev" type="button" onclick="changeProjectPhoto(-1)" aria-label="Previous photo">‹</button>
+    <div class="project-gallery-content">
+      <img id="projectGalleryImage" src="" alt="">
+      <div class="project-gallery-counter" id="projectGalleryCounter">1 / 3</div>
+    </div>
+    <button class="project-gallery-nav project-gallery-next" type="button" onclick="changeProjectPhoto(1)" aria-label="Next photo">›</button>
+  </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.getElementById("siteNav");
+  const scrollTop = document.getElementById("scrollTop");
+  const navToggle = document.getElementById("navToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const contactPhoto = document.querySelector("#contactPhotoWrap img");
+
+  const onScroll = () => {
+    if (nav) nav.classList.toggle("scrolled", window.scrollY > 35);
+    if (scrollTop) scrollTop.classList.toggle("visible", window.scrollY > 500);
+    if (contactPhoto) {
+      const section = document.getElementById("contact");
+      const rect = section.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0,
+        (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
+      ));
+      contactPhoto.style.transform = `scale(${1 + progress * 0.20})`;
+    }
+  };
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  if (scrollTop) scrollTop.addEventListener("click", () =>
+    window.scrollTo({top:0, behavior:"smooth"})
+  );
+
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      navToggle.classList.toggle("active", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      mobileMenu.setAttribute("aria-hidden", String(!open));
+    });
+
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        navToggle.classList.remove("active");
+        navToggle.setAttribute("aria-expanded", "false");
+        mobileMenu.setAttribute("aria-hidden", "true");
+      });
+    });
+
+    document.addEventListener("click", event => {
+      if (!mobileMenu.classList.contains("open")) return;
+      if (!mobileMenu.contains(event.target) && !navToggle.contains(event.target)) {
+        mobileMenu.classList.remove("open");
+        navToggle.classList.remove("active");
+        navToggle.setAttribute("aria-expanded", "false");
+        mobileMenu.setAttribute("aria-hidden", "true");
+      }
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const navLinks = [...document.querySelectorAll(".nav-link-item")];
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link =>
+            link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`)
+          );
+        }
+      });
+    }, {rootMargin:"-35% 0px -55% 0px"});
+    sections.forEach(section => activeObserver.observe(section));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in-view"));
+  }
+
+  const projects = [
+    {
+      title:"Mandaluyong College of Science and Technology Gym Reservation",
+      tag:"HTML · CSS · JavaScript",
+      description:"A web-based platform that allows students and faculty to reserve gym facilities while improving scheduling, organization, and record management.",
+      photos:["assets/gym-login.png","assets/gym-user-login.png","assets/admin-user-login.png","assets/gym-dashboard.png","assets/accept-decline.png"]
+    },
+    {
+      title:"Mandaluyong College of Science and Technology Website",
+      tag:"HTML · CSS · JavaScript",
+      description:"A responsive university website developed to showcase academic programs, school information, news and events, while providing online admission and enrollment services.",
+      photos:["assets/mcst-homepage.png","assets/academic-programs.png","assets/vision-mission-corevalues.png","assets/philosophy-goals.png","assets/news-events.png"]
+    },
+    {
+      title:"Philippine Election System",
+      tag:"Java",
+      description:"A Java-based election system developed to streamline the voting process, allowing users to register voters, manage candidates, cast individual or straight votes, and view partial and final election results.",
+      photos:["assets/admin-register-user.png","assets/voter-votes.png","assets/final-winner-results.png"]
+    }
+  ];
+
+  const lightbox = document.getElementById("projectLightbox");
+  const galleryImage = document.getElementById("galleryImage");
+  const galleryTitle = document.getElementById("galleryTitle");
+  const galleryTag = document.getElementById("galleryTag");
+  const galleryDescription = document.getElementById("galleryDescription");
+  const galleryCount = document.getElementById("galleryCount");
+  const closeGallery = document.getElementById("galleryClose");
+  const galleryPrev = document.getElementById("galleryPrev");
+  const galleryNext = document.getElementById("galleryNext");
+
+  let currentProject = 0;
+  let currentPhoto = 0;
+
+  function renderPhoto() {
+    const project = projects[currentProject];
+    const photos = project.photos;
+    currentPhoto = (currentPhoto + photos.length) % photos.length;
+
+    galleryImage.src = photos[currentPhoto];
+    galleryImage.alt = `${project.title} — photo ${currentPhoto + 1}`;
+    galleryTitle.textContent = project.title;
+    galleryTag.textContent = project.tag;
+    galleryDescription.textContent = project.description;
+    galleryCount.textContent =
+      `${String(currentPhoto + 1).padStart(2,"0")} / ${String(photos.length).padStart(2,"0")}`;
+  }
+
+  function openGallery(projectIndex) {
+    currentProject = Number(projectIndex);
+    currentPhoto = 0;
+    renderPhoto();
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    if (closeGallery) closeGallery.focus();
+  }
+
+  function closeGalleryFn() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+  }
+
+  function previousPhoto() {
+    currentPhoto--;
+    renderPhoto();
+  }
+
+  function nextPhoto() {
+    currentPhoto++;
+    renderPhoto();
+  }
+
+  document.querySelectorAll(".work-row").forEach(row => {
+    row.addEventListener("click", () => openGallery(row.dataset.index));
+    row.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openGallery(row.dataset.index);
+      }
+    });
+  });
+
+  if (galleryPrev) galleryPrev.addEventListener("click", previousPhoto);
+  if (galleryNext) galleryNext.addEventListener("click", nextPhoto);
+  if (closeGallery) closeGallery.addEventListener("click", closeGalleryFn);
+
+  if (lightbox) {
+    lightbox.querySelectorAll("[data-close-gallery]").forEach(el =>
+      el.addEventListener("click", closeGalleryFn)
+    );
+  }
+
+  document.addEventListener("keydown", event => {
+    if (!lightbox || !lightbox.classList.contains("open")) return;
+    if (event.key === "Escape") closeGalleryFn();
+    if (event.key === "ArrowLeft") previousPhoto();
+    if (event.key === "ArrowRight") nextPhoto();
+  });
+});
+
+</script>
+</body>
+</html>
